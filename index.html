@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love, Indu</title>
+    <style>
+        :root {
+            --bg-dark: #0f0c1b;
+            --bg-light: #201335;
+            --primary-pink: #ff4d6d;
+            --gold: #ffe494;
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-light) 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* --- Floating Particle Background --- */
+        .bg-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle-heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.25);
+            font-size: 1.5rem;
+            animation: floatUp 8s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) translateX(0) scale(0.5); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) translateX(50px) scale(1.2); opacity: 0; }
+        }
+
+        /* --- Main App Container --- */
+        .app-container {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 550px;
+            min-height: 400px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            overflow: hidden;
+        }
+
+        .page {
+            display: none;
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            text-align: center;
+        }
+
+        .active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* --- Global Luxury Button --- */
+        .btn {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: white;
+            border: none;
+            padding: 16px 36px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.4);
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(255, 77, 109, 0.6);
+        }
+
+        /* --- Page 1: Pulse Heart & Countdown --- */
+        .main-heart {
+            font-size: 5.5rem;
+            filter: drop-shadow(0 0 15px rgba(255, 77, 109, 0.6));
+            animation: pulseGlow 1.2s infinite alternate;
+            margin-bottom: 30px;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(255, 77, 109, 0.5)); }
+            100% { transform: scale(1.12); filter: drop-shadow(0 0 25px rgba(255, 77, 109, 0.8)); }
+        }
+
+        .loader-ring {
+            display: none;
+            font-size: 4.5rem;
+            color: #fff;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.8);
+            animation: scaleIn 0.5s ease-out infinite alternate;
+        }
+
+        /* --- Page 2: Premium 3D Gift Box & Sparkles --- */
+        .gift-wrapper {
+            position: relative;
+            width: 200px;
+            height: 220px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .gift-box-3d {
+            position: relative;
+            width: 140px;
+            height: 120px;
+            background: linear-gradient(135deg, #ff4d6d, #c9184a);
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            cursor: pointer;
+        }
+
+        /* Lid */
+        .gift-box-3d::before {
+            content: '';
+            position: absolute;
+            top: -25px;
+            left: -10px;
+            width: 160px;
+            height: 25px;
+            background: linear-gradient(135deg, #ff758f, #ff4d6d);
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 3;
+        }
+
+        /* Vertical Ribbon */
+        .ribbon-v {
+            position: absolute;
+            top: -25px;
+            left: 58px;
+            width: 24px;
+            height: 145px;
+            background: linear-gradient(to bottom, var(--gold), #ffcc4d);
+            z-index: 4;
+            border-radius: 2px;
+            transition: all 0.6s ease;
+        }
+
+        /* Magic Burst Particles */
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background-color: var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 5;
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        /* Triggered animations */
+        .gift-wrapper.opened .gift-box-3d::before {
+            transform: translateY(-60px) rotate(-20deg) scale(0.9);
+            opacity: 0;
+        }
+        .gift-wrapper.opened .ribbon-v {
+            transform: translateY(-40px) scaleY(0);
+            opacity: 0;
+        }
+
+        /* --- Page 3: Typing Effect & Custom Real-feeling Butterfly --- */
+        .typing-container {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            line-height: 1.4;
+        }
+
+        .name-highlight {
+            color: var(--primary-pink);
+            text-shadow: 0 0 15px rgba(255, 77, 109, 0.4);
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Realistic Wing-Flapping Butterfly */
+        .butterfly-avatar {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 35px;
+            height: 35px;
+            opacity: 0;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .bf-wings {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+
+        .bf-wing {
+            position: absolute;
+            width: 22px;
+            height: 28px;
+            background: radial-gradient(circle, #ffb3c1 10%, #ff4d6d 80%, #c9184a 100%);
+            border-radius: 50% 50% 35% 45%;
+            box-shadow: 0 0 8px rgba(255, 77, 109, 0.6);
+        }
+
+        .bf-wing.left {
+            left: -7px;
+            transform-origin: right center;
+            animation: wingFlapLeft 0.12s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .bf-wing.right {
+            right: -7px;
+            transform-origin: left center;
+            border-radius: 50% 50% 45% 35%;
+            animation: wingFlapRight 0.12s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes wingFlapLeft { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(75deg); } }
+        @keyframes wingFlapRight { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(-75deg); } }
+
+        .fly-and-perch {
+            animation: smoothFlight 3.5s forwards cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        @keyframes smoothFlight {
+            0% { top: -50px; right: -50px; opacity: 0; transform: scale(0.6) rotate(30deg); }
+            15% { opacity: 1; }
+            70% { transform: scale(1.1) rotate(-10deg); }
+            100% { top: var(--target-y); left: var(--target-x); opacity: 1; transform: scale(0.9) rotate(-15deg); }
+        }
+
+        /* --- Signature Stamp (Corner Tag) --- */
+        .signature-tag {
+            position: absolute;
+            bottom: 25px;
+            right: 30px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.6);
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        
+        .signature-tag span {
+            color: var(--primary-pink);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Heart Atmosphere -->
+    <div class="bg-particles" id="particleContainer"></div>
+
+    <div class="app-container">
+
+        <!-- PAGE 1: The Request -->
+        <div id="p1" class="page active">
+            <div class="main-heart">❤️</div>
+            <button class="btn" id="triggerBtn">Click here to receive a present for you</button>
+            <div id="countDisplay" class="loader-ring">3</div>
+        </div>
+
+        <!-- PAGE 2: The Magical Opening -->
+        <div id="p2" class="page">
+            <div class="gift-wrapper" id="giftWrap">
+                <div class="ribbon-v"></div>
+                <div class="gift-box-3d"></div>
+                <!-- Sparkle nodes dynamically burst from here -->
+            </div>
+            <button class="btn" id="openActionBtn">Tap to Open Present</button>
+        </div>
+
+        <!-- PAGE 3: Presentation & Butterfly Perch -->
+        <div id="p3" class="page">
+            <h1 class="typing-container">
+                <span id="type-main"></span><span id="type-name" class="name-highlight"></span>
+            </h1>
+            
+            <!-- Elegant Flapping Butterfly -->
+            <div class="butterfly-avatar" id="monarch">
+                <div class="bf-wings">
+                    <div class="bf-wing left"></div>
+                    <div class="bf-wing right"></div>
+                </div>
+            </div>
+
+            <!-- Hand-crafted Signature Corner Text -->
+            <div class="signature-tag" id="authorTag"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // DOM Handles
+        const p1 = document.getElementById('p1'), p2 = document.getElementById('p2'), p3 = document.getElementById('p3');
+        const triggerBtn = document.getElementById('triggerBtn'), countDisplay = document.getElementById('countDisplay');
+        const giftWrap = document.getElementById('giftWrap'), openActionBtn = document.getElementById('openActionBtn');
+        const typeMain = document.getElementById('type-main'), typeName = document.getElementById('type-name');
+        const monarch = document.getElementById('monarch'), authorTag = document.getElementById('authorTag');
+
+        // Create Ambient Background Floating Hearts
+        const particleContainer = document.getElementById('particleContainer');
+        for (let i = 0; i < 20; i++) {
+            let heart = document.createElement('div');
+            heart.className = 'particle-heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 6 + 's';
+            heart.style.fontSize = (Math.random() * 1.2 + 0.8) + 'rem';
+            particleContainer.appendChild(heart);
+        }
+
+        // Scene Crossfade Route
+        function transitionScene(fromScene, toScene) {
+            fromScene.style.opacity = 0;
+            setTimeout(() => {
+                fromScene.classList.remove('active');
+                toScene.classList.add('active');
+                setTimeout(() => toScene.style.opacity = 1, 50);
+            }, 600);
+        }
+
+        // --- PAGE 1: Countdown Control ---
+        triggerBtn.addEventListener('click', () => {
+            triggerBtn.style.display = 'none';
+            countDisplay.style.display = 'block';
+            let timerValue = 3;
+            countDisplay.innerText = timerValue;
+
+            const countdownTracker = setInterval(() => {
+                timerValue--;
+                if (timerValue > 0) {
+                    countDisplay.innerText = timerValue;
+                } else {
+                    clearInterval(countdownTracker);
+                    transitionScene(p1, p2);
+                }
+            }, 1000);
+        });
+
+        // --- PAGE 2: Magic Burst & Box Open ---
+        function openPresentSequence() {
+            giftWrap.classList.add('opened');
+            openActionBtn.style.display = 'none';
+
+            // Generate Burst Sparkles
+            for(let i=0; i<30; i++) {
+                let sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                giftWrap.appendChild(sparkle);
+                
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 120 + 40;
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance - 40;
+
+                sparkle.style.left = '100px';
+                sparkle.style.top = '140px';
+                
+                sparkle.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${x}px, ${y}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 1000 + Math.random() * 600,
+                    easing: 'cubic-bezier(0.1, 0.8, 0.25, 1)',
+                    fill: 'forwards'
+                });
+            }
+
+            // Transfer to messaging board
+            setTimeout(() => {
+                transitionScene(p2, p3);
+                setTimeout(executeTypingDisplay, 800);
+            }, 1600);
+        }
+
+        openActionBtn.addEventListener('click', openPresentSequence);
+        giftWrap.addEventListener('click', openPresentSequence);
+
+        // --- PAGE 3: Double Typing Timeline & Butterfly Landing ---
+        const firstSegment = "I love you most ";
+        const targetName = "Indu";
+        const signatureText = "[Sent from your love Hikmat]";
+
+        function executeTypingDisplay() {
+            let charIdx = 0;
+            function printMainText() {
+                if (charIdx < firstSegment.length) {
+                    typeMain.innerHTML += firstSegment.charAt(charIdx);
+                    charIdx++;
+                    setTimeout(printMainText, 90);
+                } else {
+                    printNameText();
+                }
+            }
+
+            let nameIdx = 0;
+            function printNameText() {
+                if (nameIdx < targetName.length) {
+                    typeName.innerHTML += targetName.charAt(nameIdx);
+                    nameIdx++;
+                    setTimeout(printNameText, 140);
+                } else {
+                    setTimeout(deployButterfly, 400);
+                }
+            }
+
+            printMainText();
+        }
+
+        function deployButterfly() {
+            const nameMetrics = typeName.getBoundingClientRect();
+            const frameMetrics = p3.getBoundingClientRect();
+
+            // Align perfect landing on the upper-right corner of the word "Indu"
+            const destinationY = (nameMetrics.top - frameMetrics.top) - 18;
+            const destinationX = (nameMetrics.left - frameMetrics.left) + (nameMetrics.width * 0.75);
+
+            monarch.style.setProperty('--target-y', `${destinationY}px`);
+            monarch.style.setProperty('--target-x', `${destinationX}px`);
+            monarch.classList.add('fly-and-perch');
+
+            // Once the butterfly lands gracefully, begin writing Hikmat's tag
+            setTimeout(executeSignatureTag, 2000);
+        }
+
+        function executeSignatureTag() {
+            authorTag.style.opacity = "1";
+            let sigIdx = 0;
+            
+            function printSignature() {
+                if (sigIdx < signatureText.length) {
+                    let char = signatureText.charAt(sigIdx);
+                    // Turn "Hikmat" text pink inside the brackets
+                    if(authorTag.innerHTML.includes("Hikmat")) {
+                        // Keep appending safely
+                        authorTag.innerHTML = authorTag.innerHTML.replace("Hikmat", "<span>Hikmat</span>") + char;
+                    } else {
+                        authorTag.innerHTML += char;
+                    }
+                    
+                    // Highlight logic post processing
+                    if (authorTag.innerHTML.includes("Hikmat") && !authorTag.innerHTML.includes("<span>")) {
+                         authorTag.innerHTML = authorTag.innerHTML.replace("Hikmat", "<span>Hikmat</span>");
+                    }
+                    
+                    sigIdx++;
+                    setTimeout(printSignature, 70);
+                }
+            }
+            printSignature();
+        }
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love, Indu</title>
+    <style>
+        :root {
+            --bg-dark: #0f0c1b;
+            --bg-light: #201335;
+            --primary-pink: #ff4d6d;
+            --gold: #ffe494;
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-light) 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* --- Floating Particle Background --- */
+        .bg-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle-heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.25);
+            font-size: 1.5rem;
+            animation: floatUp 8s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) translateX(0) scale(0.5); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) translateX(50px) scale(1.2); opacity: 0; }
+        }
+
+        /* --- Main App Container --- */
+        .app-container {
+            position: relative;
+            z-index: 2;
+            width: 90%;
+            max-width: 550px;
+            min-height: 400px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            overflow: hidden;
+        }
+
+        .page {
+            display: none;
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            text-align: center;
+        }
+
+        .active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* --- Global Luxury Button --- */
+        .btn {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: white;
+            border: none;
+            padding: 16px 36px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.4);
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(255, 77, 109, 0.6);
+        }
+
+        /* --- Page 1: Pulse Heart & Countdown --- */
+        .main-heart {
+            font-size: 5.5rem;
+            filter: drop-shadow(0 0 15px rgba(255, 77, 109, 0.6));
+            animation: pulseGlow 1.2s infinite alternate;
+            margin-bottom: 30px;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(255, 77, 109, 0.5)); }
+            100% { transform: scale(1.12); filter: drop-shadow(0 0 25px rgba(255, 77, 109, 0.8)); }
+        }
+
+        .loader-ring {
+            display: none;
+            font-size: 4.5rem;
+            color: #fff;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.8);
+            animation: scaleIn 0.5s ease-out infinite alternate;
+        }
+
+        /* --- Page 2: Premium 3D Gift Box & Sparkles --- */
+        .gift-wrapper {
+            position: relative;
+            width: 200px;
+            height: 220px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .gift-box-3d {
+            position: relative;
+            width: 140px;
+            height: 120px;
+            background: linear-gradient(135deg, #ff4d6d, #c9184a);
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            cursor: pointer;
+        }
+
+        /* Lid */
+        .gift-box-3d::before {
+            content: '';
+            position: absolute;
+            top: -25px;
+            left: -10px;
+            width: 160px;
+            height: 25px;
+            background: linear-gradient(135deg, #ff758f, #ff4d6d);
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 3;
+        }
+
+        /* Vertical Ribbon */
+        .ribbon-v {
+            position: absolute;
+            top: -25px;
+            left: 58px;
+            width: 24px;
+            height: 145px;
+            background: linear-gradient(to bottom, var(--gold), #ffcc4d);
+            z-index: 4;
+            border-radius: 2px;
+            transition: all 0.6s ease;
+        }
+
+        /* Magic Burst Particles */
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background-color: var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 5;
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        /* Triggered animations */
+        .gift-wrapper.opened .gift-box-3d::before {
+            transform: translateY(-60px) rotate(-20deg) scale(0.9);
+            opacity: 0;
+        }
+        .gift-wrapper.opened .ribbon-v {
+            transform: translateY(-40px) scaleY(0);
+            opacity: 0;
+        }
+
+        /* --- Page 3: Typing Effect & Custom Real-feeling Butterfly --- */
+        .typing-container {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            line-height: 1.4;
+        }
+
+        .name-highlight {
+            color: var(--primary-pink);
+            text-shadow: 0 0 15px rgba(255, 77, 109, 0.4);
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Realistic Wing-Flapping Butterfly */
+        .butterfly-avatar {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 35px;
+            height: 35px;
+            opacity: 0;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .bf-wings {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+
+        .bf-wing {
+            position: absolute;
+            width: 22px;
+            height: 28px;
+            background: radial-gradient(circle, #ffb3c1 10%, #ff4d6d 80%, #c9184a 100%);
+            border-radius: 50% 50% 35% 45%;
+            box-shadow: 0 0 8px rgba(255, 77, 109, 0.6);
+        }
+
+        .bf-wing.left {
+            left: -7px;
+            transform-origin: right center;
+            animation: wingFlapLeft 0.12s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .bf-wing.right {
+            right: -7px;
+            transform-origin: left center;
+            border-radius: 50% 50% 45% 35%;
+            animation: wingFlapRight 0.12s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes wingFlapLeft { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(75deg); } }
+        @keyframes wingFlapRight { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(-75deg); } }
+
+        .fly-and-perch {
+            animation: smoothFlight 3.5s forwards cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        @keyframes smoothFlight {
+            0% { top: -50px; right: -50px; opacity: 0; transform: scale(0.6) rotate(30deg); }
+            15% { opacity: 1; }
+            70% { transform: scale(1.1) rotate(-10deg); }
+            100% { top: var(--target-y); left: var(--target-x); opacity: 1; transform: scale(0.9) rotate(-15deg); }
+        }
+
+        /* --- Signature Stamp (Corner Tag) --- */
+        .signature-tag {
+            position: absolute;
+            bottom: 25px;
+            right: 30px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.6);
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        
+        .signature-tag span {
+            color: var(--primary-pink);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Heart Atmosphere -->
+    <div class="bg-particles" id="particleContainer"></div>
+
+    <div class="app-container">
+
+        <!-- PAGE 1: The Request -->
+        <div id="p1" class="page active">
+            <div class="main-heart">❤️</div>
+            <button class="btn" id="triggerBtn">Click here to receive a present for you</button>
+            <div id="countDisplay" class="loader-ring">3</div>
+        </div>
+
+        <!-- PAGE 2: The Magical Opening -->
+        <div id="p2" class="page">
+            <div class="gift-wrapper" id="giftWrap">
+                <div class="ribbon-v"></div>
+                <div class="gift-box-3d"></div>
+                <!-- Sparkle nodes dynamically burst from here -->
+            </div>
+            <button class="btn" id="openActionBtn">Tap to Open Present</button>
+        </div>
+
+        <!-- PAGE 3: Presentation & Butterfly Perch -->
+        <div id="p3" class="page">
+            <h1 class="typing-container">
+                <span id="type-main"></span><span id="type-name" class="name-highlight"></span>
+            </h1>
+            
+            <!-- Elegant Flapping Butterfly -->
+            <div class="butterfly-avatar" id="monarch">
+                <div class="bf-wings">
+                    <div class="bf-wing left"></div>
+                    <div class="bf-wing right"></div>
+                </div>
+            </div>
+
+            <!-- Hand-crafted Signature Corner Text -->
+            <div class="signature-tag" id="authorTag"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // DOM Handles
+        const p1 = document.getElementById('p1'), p2 = document.getElementById('p2'), p3 = document.getElementById('p3');
+        const triggerBtn = document.getElementById('triggerBtn'), countDisplay = document.getElementById('countDisplay');
+        const giftWrap = document.getElementById('giftWrap'), openActionBtn = document.getElementById('openActionBtn');
+        const typeMain = document.getElementById('type-main'), typeName = document.getElementById('type-name');
+        const monarch = document.getElementById('monarch'), authorTag = document.getElementById('authorTag');
+
+        // Create Ambient Background Floating Hearts
+        const particleContainer = document.getElementById('particleContainer');
+        for (let i = 0; i < 20; i++) {
+            let heart = document.createElement('div');
+            heart.className = 'particle-heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 6 + 's';
+            heart.style.fontSize = (Math.random() * 1.2 + 0.8) + 'rem';
+            particleContainer.appendChild(heart);
+        }
+
+        // Scene Crossfade Route
+        function transitionScene(fromScene, toScene) {
+            fromScene.style.opacity = 0;
+            setTimeout(() => {
+                fromScene.classList.remove('active');
+                toScene.classList.add('active');
+                setTimeout(() => toScene.style.opacity = 1, 50);
+            }, 600);
+        }
+
+        // --- PAGE 1: Countdown Control ---
+        triggerBtn.addEventListener('click', () => {
+            triggerBtn.style.display = 'none';
+            countDisplay.style.display = 'block';
+            let timerValue = 3;
+            countDisplay.innerText = timerValue;
+
+            const countdownTracker = setInterval(() => {
+                timerValue--;
+                if (timerValue > 0) {
+                    countDisplay.innerText = timerValue;
+                } else {
+                    clearInterval(countdownTracker);
+                    transitionScene(p1, p2);
+                }
+            }, 1000);
+        });
+
+        // --- PAGE 2: Magic Burst & Box Open ---
+        function openPresentSequence() {
+            giftWrap.classList.add('opened');
+            openActionBtn.style.display = 'none';
+
+            // Generate Burst Sparkles
+            for(let i=0; i<30; i++) {
+                let sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                giftWrap.appendChild(sparkle);
+                
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 120 + 40;
+                const x = Math.cos(angle) * distance;
+                const y = Math.sin(angle) * distance - 40;
+
+                sparkle.style.left = '100px';
+                sparkle.style.top = '140px';
+                
+                sparkle.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${x}px, ${y}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 1000 + Math.random() * 600,
+                    easing: 'cubic-bezier(0.1, 0.8, 0.25, 1)',
+                    fill: 'forwards'
+                });
+            }
+
+            // Transfer to messaging board
+            setTimeout(() => {
+                transitionScene(p2, p3);
+                setTimeout(executeTypingDisplay, 800);
+            }, 1600);
+        }
+
+        openActionBtn.addEventListener('click', openPresentSequence);
+        giftWrap.addEventListener('click', openPresentSequence);
+
+        // --- PAGE 3: Double Typing Timeline & Butterfly Landing ---
+        const firstSegment = "I love you most ";
+        const targetName = "Indu";
+        const signatureText = "[Sent from your love Hikmat]";
+
+        function executeTypingDisplay() {
+            let charIdx = 0;
+            function printMainText() {
+                if (charIdx < firstSegment.length) {
+                    typeMain.innerHTML += firstSegment.charAt(charIdx);
+                    charIdx++;
+                    setTimeout(printMainText, 90);
+                } else {
+                    printNameText();
+                }
+            }
+
+            let nameIdx = 0;
+            function printNameText() {
+                if (nameIdx < targetName.length) {
+                    typeName.innerHTML += targetName.charAt(nameIdx);
+                    nameIdx++;
+                    setTimeout(printNameText, 140);
+                } else {
+                    setTimeout(deployButterfly, 400);
+                }
+            }
+
+            printMainText();
+        }
+
+        function deployButterfly() {
+            const nameMetrics = typeName.getBoundingClientRect();
+            const frameMetrics = p3.getBoundingClientRect();
+
+            // Align perfect landing on the upper-right corner of the word "Indu"
+            const destinationY = (nameMetrics.top - frameMetrics.top) - 18;
+            const destinationX = (nameMetrics.left - frameMetrics.left) + (nameMetrics.width * 0.75);
+
+            monarch.style.setProperty('--target-y', `${destinationY}px`);
+            monarch.style.setProperty('--target-x', `${destinationX}px`);
+            monarch.classList.add('fly-and-perch');
+
+            // Once the butterfly lands gracefully, begin writing Hikmat's tag
+            setTimeout(executeSignatureTag, 2000);
+        }
+
+        function executeSignatureTag() {
+            authorTag.style.opacity = "1";
+            let sigIdx = 0;
+            
+            function printSignature() {
+                if (sigIdx < signatureText.length) {
+                    let char = signatureText.charAt(sigIdx);
+                    // Turn "Hikmat" text pink inside the brackets
+                    if(authorTag.innerHTML.includes("Hikmat")) {
+                        // Keep appending safely
+                        authorTag.innerHTML = authorTag.innerHTML.replace("Hikmat", "<span>Hikmat</span>") + char;
+                    } else {
+                        authorTag.innerHTML += char;
+                    }
+                    
+                    // Highlight logic post processing
+                    if (authorTag.innerHTML.includes("Hikmat") && !authorTag.innerHTML.includes("<span>")) {
+                         authorTag.innerHTML = authorTag.innerHTML.replace("Hikmat", "<span>Hikmat</span>");
+                    }
+                    
+                    sigIdx++;
+                    setTimeout(printSignature, 70);
+                }
+            }
+            printSignature();
+        }
+    </script>
+</body>
+</html>
+
